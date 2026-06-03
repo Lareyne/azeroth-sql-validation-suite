@@ -1,4 +1,4 @@
-# Azeroth SQL Validation Suite
+# ⚔️ Azeroth SQL Validation Suite
 
 ## About the Project
 This is a simple database testing project using a World of Warcraft theme. As a QA tester, sometimes bugs happen behind the scenes in the database rather than on the screen. I built this project to practice writing basic SQL queries that actively hunt for data mistakes and bypassed restrictions.
