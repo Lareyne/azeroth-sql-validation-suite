@@ -9,13 +9,13 @@ The project uses two simple tables: one for **Characters** (storing player profi
 
 ## Hidden Bugs I Checked For
 
-### Test Case 1: Finding Missing Data (NULL Values)
+### 🔍 Test Case 1: Finding Missing Data (NULL Values)
 * **What I tested:** In a live game, every active character must have a character class (like Mage or Shaman). I wanted to check if any accounts were accidentally created with this field left completely blank.
 * **The Query:** 
   SELECT * FROM characters WHERE class IS NULL;
 * **What it found:** This query caught a bug. It pulled up the character Leeroy, who was active but had no class assigned.
 
-### Test Case 2: Checking Game Rules (Table JOINs)
+### 🔍 Test Case 2: Checking Game Rules (Table JOINs)
 * **What I tested:** Game policy states that banned players should have their accounts frozen and cannot own active items. Because character details and inventory items live on two separate tables, I used a JOIN to link them together by the character's ID number to see if any banned accounts still held items.
 * **The Query:** 
   SELECT characters.name, characters.account_status, inventory.item_name FROM characters JOIN inventory ON characters.character_id = inventory.owner_character_id WHERE characters.account_status = 'Banned';
